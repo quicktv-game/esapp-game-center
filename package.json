@@ -1,0 +1,29 @@
+{
+  "name": "esapp-game-center",
+  "appName": "esapp-game-center",
+  "version": "1.0.0",
+  "main": "./src/main.ts",
+  "icon": "./src/assets/logo.png",
+  "private": true,
+  "scripts": {
+    "dev": "qt-dev android",
+    "build:android": "qt-build android",
+    "build:harmony": "qt-build harmony",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+    "format": "prettier --write src/",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@quicktvui/quicktvui3": "^3.0.0",
+    "vue": "^3.4.21",
+    "vue-tsc": "^2.0.11"
+  },
+  "devDependencies": {
+    "@quicktvui/build-tools": "^1.0.0",
+    "@quicktvui/ai": "^1.0.0",
+    "husky": "^8.0.0"
+  },
+  "lint-staged": {
+    "*.{js,ts,vue}": "prettier --write"
+  }
+}
