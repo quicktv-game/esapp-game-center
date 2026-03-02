@@ -5,13 +5,25 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from '@vue/runtime-core'
+import { defineComponent } from 'vue'
+import { useESRouter } from '@extscreen/es3-router'
 
 export default defineComponent({
   name: 'error',
   setup() {
-    return {}
-  }
+    const router = useESRouter()
+
+    function onESCreate() {}
+
+    function onBackPressed() {
+      router.back()
+    }
+
+    return {
+      onESCreate,
+      onBackPressed,
+    }
+  },
 })
 </script>
 

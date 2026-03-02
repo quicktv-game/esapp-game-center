@@ -1,60 +1,98 @@
 <template>
-  <div class='index-root-view-css'>
-    <qt-image class='index-root-logo-css' :src='logo'></qt-image>
-    <qt-text class='index-root-text-view-css' gravity='center' text='等待投屏...' />
-    <qt-text class='ip-text' gravity='center' :text='`设备名称: ${deviceName}`' />
+  <div class="game-center-root" :clipChildren="false" :clipPadding="false">
+    <qt-tabs
+      class="game-center-tabs"
+      tabClass="game-center-tabs"
+      tabNavBarClass="game-center-tab-nav"
+      tabPageClass="game-center-tab-page"
+      :horizontal="false"
+      :autofocus="true"
+      :tabs="tabDatas"
+      :tabConfig="tabConfig"
+      :tabContentBlockFocusDirections="['right']"
+      :verticalFadingEdgeEnabled="true"
+      :fadingEdgeLength="100"
+      :clipChildren="false"
+      :clipPadding="false"
+    >
+      <template #tab-item>
+        <left-tab-item :type="20000" />
+      </template>
+
+      <template #waterfall-item>
+        <game-card-item :type="1" />
+      </template>
+    </qt-tabs>
   </div>
 </template>
 
-<script lang='ts'>
-import { defineComponent, ref } from 'vue'
-import logo from '../assets/logo.png'
+<script lang="ts">
+import { defineComponent } from 'vue'
+import { qtTabsRef } from '@quicktvui/quicktvui3'
+import { useESRouter } from '@extscreen/es3-router'
+import LeftTabItem from '../components/left-tab-item.vue'
+import GameCardItem from '../components/game-card-item.vue'
+import { buildGameCenterTabsData, gameCenterTabConfig } from '../data/game-center-tabs'
 
 export default defineComponent({
   name: 'home',
+  components: {
+    LeftTabItem,
+    GameCardItem,
+  },
   setup() {
-    const deviceName = ref('客厅电视')
+    const router = useESRouter()
+    const tabDatas = qtTabsRef()
+    const tabConfig = gameCenterTabConfig
+
+    function onESCreate() {
+      tabDatas.value = buildGameCenterTabsData()
+    }
+
+    function onBackPressed() {
+      router.back()
+    }
 
     return {
-      logo,
-      deviceName
+      tabDatas,
+      tabConfig,
+      onESCreate,
+      onBackPressed,
     }
-  }
+  },
 })
 </script>
 
 <style>
-.index-root-view-css {
+.game-center-root {
   width: 1920px;
   height: 1080px;
-  background-color: #1e1e1e;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  background-color: #0f1623;
 }
 
-.index-root-text-view-css {
+.game-center-tabs {
   width: 1920px;
-  height: 100px;
-  font-size: 60px;
-  color: #ffffff;
-  text-align: center;
-  margin-top: 40px;
+  height: 1080px;
+  background-color: transparent;
 }
 
-.ip-text {
-  width: 1920px;
-  height: 60px;
-  font-size: 30px;
-  color: #aaaaaa;
-  text-align: center;
-  margin-top: 20px;
+.game-center-tab-nav {
+  width: 340px;
+  height: 1080px;
+  background-color: #131c2d;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  clip-children: false;
 }
 
-.index-root-logo-css {
-  width: 200px;
-  height: 200px;
-  margin-bottom: 30px;
+.game-center-tab-page {
+  width: 1580px;
+  height: 1080px;
+  background-color: transparent;
+  padding-top: 68px;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 24px;
+  clip-children: false;
 }
 </style>
